@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Болашақ ауыл жастары</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7faf5;
+    color: #263a2d;
+    line-height: 1.6;
+}
+
+header {
+    background: #174d35;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #f5d77c;
+}
+
+.hero {
+    min-height: 510px;
+    padding: 75px 7%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 35px;
+    background: linear-gradient(120deg,#174d35,#438653);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #e6f3e7;
+}
+
+.hero img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+    margin-top: 22px;
+    background: #e8bd55;
+    color: #263a2d;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background: #f5d77c;
+}
+
+section {
+    padding: 70px 7%;
+}
+
+.title {
+    text-align: center;
+    font-size: 34px;
+    color: #20583b;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718477;
+    margin-bottom: 38px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #183e2510;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card h3 {
+    color: #276343;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #68786c;
+}
+
+.green {
+    background: #eaf3e8;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border-bottom: 4px solid #559568;
+}
+
+.step span {
+    font-size: 32px;
+}
+
+.step h3 {
+    color: #276343;
+    margin: 10px 0;
+}
+
+.tool {
+    background: white;
+    max-width: 850px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 17px;
+    box-shadow: 0 5px 25px #183e2510;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+    color: #245b3d;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ccd9ce;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.result {
+    display: none;
+    background: #eaf3e8;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #dce7dc;
+    padding: 13px;
+    text-align: left;
+}
+
+th {
+    background: #20583b;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f0f6ee;
+}
+
+.resource {
+    background: white;
+    padding: 24px;
+    border-radius: 15px;
+    border: 1px solid #e2e9df;
+}
+
+.resource a {
+    color: #287348;
+    font-weight: bold;
+}
+
+.quiz {
+    max-width: 750px;
+    margin: 20px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.quiz label {
+    font-weight: normal;
+    color: #465a4b;
+}
+
+.quiz input {
+    width: auto;
+    margin-right: 8px;
+}
+
+#quizResult {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #20583b;
+}
+
+footer {
+    background: #174d35;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+@media(max-width:750px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 50px 7%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .tool {
+        padding: 20px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌾 БОЛАШАҚ АУЫЛ ЖАСТАРЫ</div>
+
+    <nav>
+        <a href="#home">Басты бет</a>
+        <a href="#professions">Мамандықтар</a>
+        <a href="#education">Білім</a>
+        <a href="#grants">Гранттар</a>
+        <a href="#jobs">Жұмыс</a>
+        <a href="#test">Тест</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+
+    <div>
+        <h1>Сенің болашағың – өз таңдауыңнан басталады!</h1>
+
+        <p>
+        Ауыл жастарына мамандық таңдауға,
+        сапалы білім алуға, грант иеленуге
+        және жұмысқа орналасуға көмектесетін ақпараттық ресурс.
+        </p>
+
+        <a href="#professions" class="btn">
+        Мамандық таңдауды бастау
+        </a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000"
+    alt="Ауыл табиғаты">
+</div>
+
+<section>
+    <h2 class="title">Біздің мақсатымыз</h2>
+
+    <p class="subtitle">
+    Әрбір ауыл жасының сапалы білім мен кәсіби даму мүмкіндігіне қол жеткізуі
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800">
+            <div class="card-content">
+                <h3>🎓 Білім алу</h3>
+                <p>Жоғары және техникалық білім алу мүмкіндіктерімен танысу.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800">
+            <div class="card-content">
+                <h3>💼 Мансап құру</h3>
+                <p>Өзіңе лайық мамандық тауып, болашақ жұмысыңа дайындалу.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800">
+            <div class="card-content">
+                <h3>🌱 Даму</h3>
+                <p>Жаңа дағдыларды меңгеріп, кәсіби қабілеттеріңді дамыту.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="green" id="professions">
+
+    <h2 class="title">Сұранысқа ие мамандықтар</h2>
+
+    <p class="subtitle">
+    Әртүрлі саладағы болашақ кәсіби бағыттар
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800">
+            <div class="card-content">
+                <h3>💻 IT маманы</h3>
+                <p>Бағдарламалау, ақпараттық технологиялар,
+                киберқауіпсіздік және веб-әзірлеу.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800">
+            <div class="card-content">
+                <h3>🩺 Медицина</h3>
+                <p>Дәрігер, медбике, фельдшер және
+                медициналық зертхана маманы.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800">
+            <div class="card-content">
+                <h3>🌾 Ауыл шаруашылығы</h3>
+                <p>Агроном, ветеринар, фермер,
+                агротехнолог және инженер.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800">
+            <div class="card-content">
+                <h3>⚙️ Инженерия</h3>
+                <p>Электрик, механик, құрылыс инженері
+                және техникалық маман.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800">
+            <div class="card-content">
+                <h3>📚 Білім беру</h3>
+                <p>Мұғалім, тәрбиеші, педагог-психолог
+                және білім беру маманы.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800">
+            <div class="card-content">
+                <h3>📊 Бизнес және экономика</h3>
+                <p>Кәсіпкер, есепші, экономист,
+                менеджер және маркетолог.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="education">
+
+    <h2 class="title">Білім бағдарламаларын салыстыру</h2>
+
+    <p class="subtitle">
+    ЖОО мен колледждегі оқу бағыттарының ерекшеліктері
+    </p>
+
+    <div class="tool">
+
+        <h3>Оқу бағытын салыстыру</h3>
+
+        <table>
+            <tr>
+                <th>Көрсеткіш</th>
+                <th>Колледж</th>
+                <th>ЖОО</th>
+            </tr>
+            <tr>
+                <td>Білім деңгейі</td>
+                <td>Техникалық және кәсіптік</td>
+                <td>Жоғары білім</td>
+            </tr>
+            <tr>
+                <td>Оқу ұзақтығы</td>
+                <td>Мамандық пен бағдарламаға байланысты</td>
+                <td>Білім бағдарламасына байланысты</td>
+            </tr>
+            <tr>
+                <td>Оқу бағыты</td>
+                <td>Практикалық дағдылар</td>
+                <td>Теория және практика</td>
+            </tr>
+            <tr>
+                <td>Нәтиже</td>
+                <td>Жұмысшы біліктілігі немесе мамандық</td>
+                <td>Жоғары білім дәрежесі</td>
+            </tr>
+        </table>
+
+        <p style="margin-top:15px;color:#718477;font-size:13px">
+        Ескерту: оқу мерзімі, қабылдау талаптары мен
+        бағдарлама мазмұны нақты оқу орнына байланысты.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="green" id="grants">
+
+    <h2 class="title">Білім гранттары</h2>
+
+    <p class="subtitle">
+    Білім алуға арналған мүмкіндіктер
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-content">
+                <h3>🎓 Мемлекеттік грант</h3>
+                <p>
+                Конкурс негізінде жоғары білім алуға
+                арналған мемлекеттік білім беру гранты.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>🏫 Колледждегі тегін оқу</h3>
+                <p>
+                Техникалық және кәсіптік білім беру
+                ұйымдарындағы мемлекеттік тапсырыс орындары.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>🌍 Халықаралық бағдарламалар</h3>
+                <p>
+                Шетелде білім алу мен тәжірибе жинауға
+                мүмкіндік беретін бағдарламалар.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="tool" style="margin-top:30px">
+        <h3>Грантқа дайындалу қадамдары</h3>
+        <div class="steps" style="margin-top:20px">
+            <div class="step">
+                <span>1️⃣</span>
+                <h3>Бағыт таңдау</h3>
+                <p>Өзіңе қызықты мамандықты анықта.</p>
+            </div>
+            <div class="step">
+                <span>2️⃣</span>
+                <h3>Талаптарды білу</h3>
+                <p>Қабылдау талаптары мен мерзімдерін тексер.</p>
+            </div>
+            <div class="step">
+                <span>3️⃣</span>
+                <h3>Құжат дайындау</h3>
+                <p>Қажетті құжаттарды жина.</p>
+            </div>
+            <div class="step">
+                <span>4️⃣</span>
+                <h3>Өтініш беру</h3>
+                <p>Ресми қабылдау жүйесі арқылы өтініш бер.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section id="jobs">
+
+    <h2 class="title">Жұмысқа орналасу мүмкіндіктері</h2>
+
+    <p class="subtitle">
+    Жастарға арналған жұмыс іздеу және мансап ресурстары
+    </p>
+
+    <div class="cards">
+
+        <div class="resource">
+            <h3>💼 Enbek.kz</h3>
+            <p>Қазақстандағы бос жұмыс орындарын іздеу платформасы.</p>
+            <br>
+            <a href="https://www.enbek.kz/" target="_blank">Сайтқа өту →</a>
+        </div>
+
+        <div class="resource">
+            <h3>🎯 Career Enbek</h3>
+            <p>Мансапты жоспарлау және кәсіби бағдар туралы ақпарат.</p>
+            <br>
+            <a href="https://career.enbek.kz/" target="_blank">Сайтқа өту →</a>
+        </div>
+
+        <div class="resource">
+            <h3>🏛️ Gov.kz</h3>
+            <p>Мемлекеттік бағдарламалар мен ресми ақпарат.</p>
+            <br>
+            <a href="https://www.gov.kz/" target="_blank">Сайтқа өту →</a>
+        </div>
+
+        <div class="resource">
+            <h3>🎓 Ұлттық тестілеу орталығы</h3>
+            <p>ҰБТ және жоғары оқу орнына түсу туралы ақпарат.</p>
+            <br>
+            <a href="https://testcenter.kz/" target="_blank">Сайтқа өту →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="green" id="test">
+
+    <h2 class="title">Мамандық таңдау тесті</h2>
+
+    <p class="subtitle">
+    Қызығушылығыңа қарай кәсіби бағытты анықтап көр!
+    </p>
+
+    <div class="tool">
+
+        <h3>Саған қай сала жақын?</h3>
+
+        <label>1. Қандай жұмыс саған қызықты?</label>
+        <select id="q1">
+            <option value="">Таңдаңыз</option>
+            <option value="it">Компьютер және технология</option>
+            <option value="medicine">Адамдарға көмектесу</option>
+            <option value="agro">Табиғат және ауыл шаруашылығы</option>
+            <option value="engineering">Техника және құрылғылар</option>
+            <option value="education">Балаларға білім беру</option>
+            <option value="business">Бизнес және басқару</option>
+        </select>
+
+        <label>2. Қай қабілетіңді дамытқың келеді?</label>
+        <select id="q2">
+            <option value="">Таңдаңыз</option>
+            <option value="it">Логикалық ойлау</option>
+            <option value="medicine">Қамқорлық және жауапкершілік</option>
+            <option value="agro">Зерттеу және бақылау</option>
+            <option value="engineering">Техникалық ойлау</option>
+            <option value="education">Түсіндіру және қарым-қатынас</option>
+            <option value="business">Ұйымдастыру және жоспарлау</option>
+        </select>
+
+        <label>3. Болашақта қандай ортада жұмыс істегің келеді?</label>
+        <select id="q3">
+            <option value="">Таңдаңыз</option>
+            <option value="it">Технологиялық компанияда</option>
+            <option value="medicine">Аурухана немесе емханада</option>
+            <option value="agro">Табиғат аясында немесе фермада</option>
+            <option value="engineering">Өндіріс немесе құрылыс саласында</option>
+            <option value="education">Мектеп немесе оқу орнында</option>
+            <option value="business">Компания немесе өз бизнесімде</option>
+        </select>
+
+        <button class="btn" onclick="careerTest()">
+            Нәтижені анықтау
+        </button>
+
+        <div class="result" id="careerResult"></div>
+
+    </div>
+
+</section>
+
+<section>
+
+    <h2 class="title">Өз болашағыңды жоспарла</h2>
+
+    <p class="subtitle">
+    Мақсатқа жету үшін бүгіннен бастап әрекет ет
+    </p>
+
+    <div class="steps">
+
+        <div class="step">
+            <span>🎯</span>
+            <h3>Мақсат қой</h3>
+            <p>Өзіңнің қызығушылығың мен қабілетіңді анықта.</p>
+        </div>
+
+        <div class="step">
+            <span>📖</span>
+            <h3>Білім ал</h3>
+            <p>Қажетті білім мен кәсіби дағдыларды меңгер.</p>
+        </div>
+
+        <div class="step">
+            <span>🚀</span>
+            <h3>Тәжірибе жина</h3>
+            <p>Практикадан өтіп, жаңа мүмкіндіктерді пайдалан.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h2>🌾 БОЛАШАҚ АУЫЛ ЖАСТАРЫ</h2>
+    <p>Ауыл жастарының кәсіби дамуына арналған ақпараттық ресурс.</p>
+    <p>Білім ал. Дамы. Болашағыңды құр!</p>
+    <p>© 2026 | Оқу жобасы</p>
+</footer>
+
+<script>
+
+function careerTest() {
+
+    const ids = ["q1","q2","q3"];
+    const counts = {};
+
+    for (let id of ids) {
+        const value = document.getElementById(id).value;
+
+        if (!value) {
+            alert("Барлық сұраққа жауап беріңіз!");
+            return;
+        }
+
+        counts[value] = (counts[value] || 0) + 1;
+    }
+
+    const professions = {
+        it: "💻 IT және ақпараттық технологиялар",
+        medicine: "🩺 Медицина және денсаулық сақтау",
+        agro: "🌾 Ауыл шаруашылығы және агротехнология",
+        engineering: "⚙️ Инженерия және техника",
+        education: "📚 Білім беру және педагогика",
+        business: "📊 Бизнес және экономика"
+    };
+
+    let best = Object.keys(counts).sort(
+        (a,b) => counts[b] - counts[a]
+    )[0];
+
+    let tied = Object.keys(counts).filter(
+        key => counts[key] === counts[best]
+    );
+
+    let result = document.getElementById("careerResult");
+
+    result.style.display = "block";
+
+    if (tied.length > 1) {
+        result.innerHTML = `
+        <h3>🌟 Сенің қызығушылықтарың бірнеше бағытқа сәйкес келеді!</h3>
+        <p>${tied.map(key => professions[key]).join("<br>")}</p>
+        <p>Осы салаларды зерттеп, оқу бағдарламаларын салыстыр.</p>
+        `;
+    } else {
+        result.innerHTML = `
+        <h3>🌟 Саған ұсынылатын бағыт:</h3>
+        <p><b>${professions[best]}</b></p>
+        <p>Бұл тест тек бастапқы бағдар береді.
+        Соңғы шешімді қабілетіңді, қызығушылығыңды
+        және оқу мүмкіндіктерін ескере отырып қабылда.</p>
+        `;
+    }
+}
+
+</script>
+
+</body>
+</html>
